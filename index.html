@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreyaOrganic - ACCESO AL SISTEMA</title>
+
+    <style>
+        /* ========================
+           PALETA DE COLORES ORGÁNICA
+           ======================== */
+        :root {
+            --primary-green: #388E3C; /* Verde Oscuro/Bosque */
+            --accent-green: #8BC34A;  /* Verde Lima Suave */
+            --light-green: #DCEDC8;   /* Verde muy claro */
+            --earth-brown: #795548;   /* Marrón tierra */
+            --sand-beige: #F5DEB3;    /* Beige arena */
+            --dark-background: #212121; /* Fondo muy oscuro, casi negro */
+            --module-background: #2C3E50; /* Azul oscuro suave, para contraste con verdes */
+            --text-color: #E0E0E0;    /* Gris claro para texto */
+            --error-color: #D32F2F;   /* Rojo ladrillo */
+            --success-color: #4CAF50; /* Verde éxito */
+            --warning-color: #FFC107; /* Amarillo para Suspendido */
+            --info-color: #2196F3;    /* Azul para información/reportes */
+        }
+
+        /* ========================
+           ESTILOS GENERALES (ORGÁNICO/BIG SUR STYLE)
+           ======================== */
+        body {
+            background-color: var(--dark-background); 
+            background-image: 
+                radial-gradient(circle at top left, rgba(60, 100, 60, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at bottom right, rgba(80, 120, 80, 0.3) 0%, transparent 50%),
+                linear-gradient(to bottom, #1A1A2E, #0F0F1B); 
+            color: var(--text-color); 
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            
+            /* INICIO CORREGIDO: CENTRAR PANTALLA DE LOGIN */
+            justify-content: center; 
+            align-items: center;
+            
+            min-height: 100vh;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            transition: none; 
+            overflow: hidden; 
+        }
+        
+        h1, h2 {
+            color: var(--text-color); 
+            text-shadow: none; 
+            font-family: inherit; 
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .accent-text { color: var(--accent-green); }
+        .error-text { color: var(--error-color); } 
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .close-button {
+            cursor: pointer;
+            font-size: 1.5em;
+            color: #ccc;
+            transition: color 0.2s;
+        }
+        .close-button:hover {
+            color: #fff;
+        }
+
+        /* ========================
+           PANTALLA DE LOGIN
+           ======================== */
+        #login-screen {
+            z-index: 1; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-box, .modal-content {
+            padding: 40px;
+            border-radius: 16px; 
+            
+            /* Glassmorphism con colores orgánicos */
+            background-color: rgba(60, 80, 60, 0.15); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            
+            border: 1px solid rgba(139, 195, 74, 0.2); 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); 
+            
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* Campos de formulario */
+        label {
+            color: var(--accent-green); 
+            text-align: left;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 0.9em; 
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], select, textarea, input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            
+            background-color: rgba(0, 0, 0, 0.5); 
+            border: 1px solid rgba(139, 195, 74, 0.3); 
+            border-radius: 8px; 
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); 
+            
+            color: var(--text-color); 
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        
+        /* Checkbox/Permisos */
+        .permissions-group, .report-options-group {
+            text-align: left;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 195, 74, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .permissions-group label, .report-options-group label {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .permissions-group input[type="checkbox"], .report-options-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            margin-bottom: 0;
+        }
+        
+        /* Botones (Estilo Orgánico Elevado) */
+        button {
+            background: linear-gradient(to bottom, var(--accent-green), var(--primary-green));
+            color: #FFFFFF; 
+            border: none; 
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); 
+            border-radius: 8px; 
+            margin-top: 5px; 
+        }
+
+        button:hover {
+            background: linear-gradient(to bottom, var(--primary-green), var(--accent-green)); 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); 
+            transform: translateY(-1px);
+        }
+        
+        .secondary-btn {
+            background: linear-gradient(to bottom, #A9FCA9, var(--success-color));
+            color: #000;
+        }
+        .secondary-btn:hover {
+            background: linear-gradient(to bottom, var(--success-color), #A9FCA9);
+        }
+
+        .report-btn {
+            background: linear-gradient(to bottom, var(--info-color), #0056b3);
+            color: #FFF;
+        }
+        .report-btn:hover {
+            background: linear-gradient(to bottom, #0056b3, var(--info-color));
+        }
+
+        .sale-btn {
+            background: linear-gradient(to bottom, #5cb85c, var(--success-color));
+            color: #FFF;
+            padding: 15px 30px;
+            font-size: 1.1em;
+        }
+        .sale-btn:hover {
+            background: linear-gradient(to bottom, var(--success-color), #5cb85c);
+        }
+
+        /* Ocultar la pantalla principal (contiene todos los módulos y el texto informativo) */
+        #main-screen {
+            display: none; 
+            width: 100%;
+            padding-bottom: 100px; 
+        }
+        
+        /* Ocultar todos los modales */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6); 
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Ocultar los módulos internos (aunque ya estén en main-screen, es un doble seguro) */
+        .module-view {
+            display: none; 
+            padding: 20px;
+            border-radius: 12px; 
+            background-color: var(--module-background); 
+            border: 1px solid rgba(139, 195, 74, 0.1); 
+            min-height: 400px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); 
+            margin-top: 30px;
+        }
+        
+        #system-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        /* ========================
+           ESTILOS DE DOCK (ORGÁNICO)
+           ======================== */
+        .dock-container {
+            position: fixed;
+            bottom: 15px; 
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 20px; 
+            
+            background-color: rgba(60, 80, 60, 0.15); 
+            backdrop-filter: blur(35px); 
+            -webkit-backdrop-filter: blur(35px);
+            
+            border: 1px solid rgba(139, 195, 74, 0.25); 
+            border-radius: 28px; 
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+            
+            display: flex;
+            gap: 18px; 
+            align-items: center; 
+        }
+        
+        .dock-item {
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            color: var(--text-color); 
+        }
+
+        .dock-item:hover {
+            transform: scale(1.35); 
+            filter: brightness(1.2); 
+        }
+
+        .dock-icon {
+            font-size: 34px; 
+            line-height: 1; 
+            padding: 5px; 
+        }
+
+        .dock-item span {
+            display: none; 
+        }
+        
+        /* ========================
+           ESTILOS DE CONTENIDO
+           ======================== */
+        
+        .inventory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(139, 195, 74, 0.1); 
+            transition: background-color 0.2s;
+            font-size: 0.95em;
+            border-radius: 6px; 
+        }
+        
+        .inventory-item:hover {
+            background-color: rgba(60, 80, 60, 0.1); 
+        }
+
+        #totals-summary {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid var(--accent-green); 
+            text-align: right;
+            font-size: 1.1em;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dotted rgba(139, 195, 74, 0.1);
+        }
+        
+        .add-to-cart-btn {
+            background: #FFEB3B; 
+            color: #000;
+            padding: 4px 8px;
+            font-size: 0.8em;
+            margin: 0;
+            border-radius: 6px; 
+            box-shadow: none;
+        }
+        .add-to-cart-btn:hover {
+            filter: brightness(0.9);
+        }
+
+        /* Autocomplete styles */
+        .autocomplete-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .autocomplete-items {
+            position: absolute;
+            border: 1px solid rgba(139, 195, 74, 0.3);
+            border-bottom: none;
+            border-top: none;
+            z-index: 99;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 150px;
+            overflow-y: auto;
+            background-color: var(--module-background);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .autocomplete-items div {
+            padding: 10px;
+            cursor: pointer;
+            background-color: var(--module-background);
+            border-bottom: 1px solid rgba(139, 195, 74, 0.1);
+        }
+
+        .autocomplete-items div:hover {
+            background-color: rgba(60, 80, 60, 0.15);
+        }
+
+        .autocomplete-active {
+            background-color: rgba(60, 80, 60, 0.25) !important;
+            color: var(--text-color);
+        }
+
+        /* Estilos de tabla de usuarios/ventas */
+        .users-table, .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        .users-table th, .users-table td, .sales-table th, .sales-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(139, 195, 74, 0.1);
+            text-align: left;
+        }
+        .users-table th, .sales-table th {
+            background-color: rgba(139, 195, 74, 0.1);
+            color: var(--accent-green);
+        }
+        
+        .manage-btn {
+            padding: 5px 10px;
+            font-size: 0.8em;
+            margin: 0 5px;
+        }
+        
+        .sales-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>ACCESO AL SISTEMA</h1>
+            <form id="loginForm">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">INGRESAR</button>
+                
+                <div id="mensaje-error" class="error-text" style="margin-top: 10px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-screen">
+        <h1>FREYAORGANIC: SISTEMA OPERATIVO</h1>
+        
+        <div id="system-content">
+            
+            <div id="welcome-message" style="text-align: center;">
+                <p style="font-size: 1.2em; margin-top: 100px;">Bienvenido al sistema. Seleccione un módulo en el Dock inferior para comenzar.</p>
+            </div>
+            
+            <div id="inventory-content" class="module-view">
+                <div class="modal-header">
+                    <h2>MÓDULO DE INVENTARIOS</h2>
+                    <span class="accent-text" style="font-size: 0.9em;">Estado: Operativo</span>
+                </div>
+                
+                <div id="inventory-list-container">
+                    <p>Cargando inventario...</p>
+                </div>
+            </div>
+            
+            <div id="ingreso-content" class="module-view" style="text-align: center;">
+                <div class="modal-header" style="justify-content: center;">
+                    <h2>GESTIÓN DE PRODUCTOS</h2>
+                </div>
+                
+                <p class="accent-text" style="margin-bottom: 30px;">Seleccione la acción a realizar:</p>
+                
+                <button onclick="openModal('crearProductoModal')" style="display: block; width: 80%; max-width: 350px; margin: 20px auto;" class="secondary-btn">
+                    1. CREAR NUEVO PRODUCTO
+                </button>
+                
+                <button onclick="openModal('registrarCantidadesModal')" style="display: block; width: 80%; max-width: 350px; margin: 20px auto;">
+                    2. REGISTRAR CANTIDADES (INVENTARIO)
+                </button>
+                
+            </div>
+
+            <div id="sales-content" class="module-view">
+                <div class="modal-header">
+                    <h2>MÓDULO DE VENTAS</h2>
+                    <span class="accent-text" style="font-size: 0.9em;">Moneda: GTQ</span>
+                </div>
+                
+                <div id="sales-container" style="display: flex; gap: 20px;">
+                    <div id="product-selection-area" style="width: 40%; max-height: 450px; overflow-y: auto; border-right: 1px solid rgba(255, 255, 255, 0.1); padding-right: 15px;">
+                        <h3>Productos Disponibles</h3>
+                        <p class="accent-text" style="font-size: 0.8em;">Stock > 0</p>
+
+                        <div class="autocomplete-container">
+                            <label for="searchProduct" style="margin-top: 0;">Buscar por Nombre:</label>
+                            <input type="text" id="searchProduct" placeholder="Buscar producto..." oninput="autocomplete(this.value)" autocomplete="off">
+                        </div>
+                        
+                        <div id="product-autocomplete-list" class="autocomplete-items"></div>
+
+                        <div id="available-products-list">
+                            </div>
+                    </div>
+
+                    <div id="transaction-area" style="width: 60%;">
+                        <h3>Detalle de Venta</h3>
+                        <form id="salesForm" onsubmit="handleSale(event)">
+                            
+                            <label for="customerName">Nombre de Cliente / Consumidor Final</label>
+                            <input type="text" id="customerName" placeholder="Juan Pérez" required>
+                            
+                            <label for="customerNIT">NIT / CF</label>
+                            <input type="text" id="customerNIT" placeholder="12345678-9 o CF" required>
+                            
+                            <hr style="border-top: 1px dashed rgba(255, 255, 255, 0.2); margin: 25px 0;">
+
+                            <h4>Carrito de Compras</h4>
+                            <ul id="cart-items" style="list-style: none; padding: 0; margin: 15px 0; max-height: 150px; overflow-y: auto;">
+                                <li style="color: #999;">Aún no hay productos en el carrito.</li>
+                            </ul>
+                            
+                            <div id="totals-summary">
+                                <div>Subtotal: <span id="subtotalDisplay">GTQ 0.00</span></div>
+                                <div style="color: var(--error-color);">Descuento: <span id="discountDisplay">GTQ 0.00</span></div>
+                                
+                                <div class="total-amount">TOTAL: <span id="totalDisplay">GTQ 0.00</span></div>
+                            </div>
+                            
+                            <button type="button" onclick="openModal('discountModal')" style="margin-top: 20px; width: 100%;" class="secondary-btn">
+                                Aplicar Descuento
+                            </button>
+
+                            <button type="submit" style="margin-top: 15px; width: 100%;" class="sale-btn">
+                                GENERAR VENTA & COMPROBANTE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="sales-register-content" class="module-view">
+                <div class="sales-header">
+                    <h2>REGISTRO DE VENTAS</h2>
+                    <button onclick="openModal('reportModal')" class="report-btn">📊 Generar Reporte</button>
+                </div>
+                
+                <span class="accent-text" style="font-size: 0.9em;">Historial de Transacciones (Sin gestiones)</span>
+                
+                <div id="sales-register-list-container">
+                    <p>Cargando registros de ventas...</p>
+                </div>
+            </div>
+
+            <div id="users-content" class="module-view">
+                <div class="modal-header">
+                    <h2>ADMINISTRACIÓN DE USUARIOS</h2>
+                    <button onclick="openModal('createUserModal')" class="secondary-btn" style="margin-top: 0;">➕ CREAR USUARIO</button>
+                </div>
+                
+                <div id="users-list-container">
+                    <p>Cargando lista de usuarios...</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="dock-container">
+            
+            <div class="dock-item" onclick="logout()" title="Cerrar Sesión">
+                <div class="dock-icon" style="color: var(--error-color);">⏏</div>
+                <span>Cerrar Sesión</span>
+            </div>
+            
+            <div class="dock-item" onclick="showInventory()" title="Inventarios">
+                <div class="dock-icon" style="color: #ADD8E6;">📦</div>
+                <span>Inventarios</span>
+            </div>
+            
+            <div class="dock-item" onclick="showIngreso()" title="Ingreso de Productos">
+                <div class="dock-icon" style="color: #90EE90;">➕</div>
+                <span>Ingreso</span>
+            </div>
+
+            <div class="dock-item" onclick="showSales()" title="Ventas">
+                <div class="dock-icon" style="color: var(--accent-green);">💲</div>
+                <span>Ventas</span>
+            </div>
+            
+            <div class="dock-item" onclick="showSalesRegister()" title="Registro de Ventas">
+                <div class="dock-icon" style="color: #D3D3D3;">📋</div>
+                <span>Registro de Ventas</span>
+            </div>
+            
+            <div class="dock-item" onclick="showUsers()" title="Administración de Usuarios">
+                <div class="dock-icon" style="color: #FFB6C1;">👥</div>
+                <span>Usuarios</span>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div id="crearProductoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2>CREAR NUEVO PRODUCTO</h2>
+                <span class="close-button" onclick="closeModal('crearProductoModal')">&times;</span>
+            </div>
+            <p class="accent-text">Ingrese el nombre del nuevo artículo. Se registrará con stock 0.</p>
+            
+            <form id="createProductForm" onsubmit="handleCreateProduct(event)">
+                <label for="newProductName">Nombre del Producto</label>
+                <input type="text" id="newProductName" name="newProductName" placeholder="Ej: Semillas de Girasol" required>
+                
+                <button type="submit">GUARDAR PRODUCTO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registrarCantidadesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2>REGISTRAR PRODUCTOS</h2>
+                <span class="close-button" onclick="closeModal('registrarCantidadesModal')">&times;</span>
+            </div>
+            <p class="accent-text">Asigne stock, costo y precio de venta a un artículo existente.</p>
+            
+            <form id="ingresoForm" onsubmit="handleRegisterStock(event)">
+                <label for="selectProduct">Seleccionar Producto</label>
+                <select id="selectProduct" name="selectProduct" required>
+                    </select>
+
+                <label for="descripcion">Descripción (Opcional)</label>
+                <textarea id="descripcion" name="descripcion" rows="2" placeholder="Notas sobre la adquisición..."></textarea>
+
+                <label for="cantidad">Cantidad a Ingresar (Unidades)</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" placeholder="Ej: 150" required oninput="calculateCost()">
+
+                <label for="costoUnitario">Costo por Unidad (GTQ)</label>
+                <input type="number" id="costoUnitario" name="costoUnitario" min="0.01" step="0.01" placeholder="Ej: 12.50" required oninput="calculateCost()">
+                
+                <div style="background-color: rgba(139, 195, 74, 0.1); padding: 10px; border-radius: 4px; margin-bottom: 20px;">
+                    <strong class="accent-text">Costo Total: </strong><span id="costoTotalDisplay">GTQ 0.00</span>
+                </div>
+
+                <label for="precioVenta">Precio de Venta Sugerido (GTQ)</label> 
+                <input type="number" id="precioVenta" name="precioVenta" min="0.01" step="0.01" placeholder="Ej: 19.99" required>
+                
+                <button type="submit" style="margin-top: 15px;">REGISTRAR PRODUCTOS</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="discountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2>AUTORIZACIÓN DE DESCUENTO</h2>
+                <span class="close-button" onclick="closeModal('discountModal')">&times;</span>
+            </div>
+            <p class="error-text">Esta acción requiere autorización administrativa (freya2025).</p>
+            
+            <form id="discountForm" onsubmit="handleDiscountAuthorization(event)">
+                <label for="adminUser">Usuario</label>
+                <input type="text" id="adminUser" required>
+
+                <label for="adminPass">Contraseña</label>
+                <input type="password" id="adminPass" required>
+                
+                <label for="discountAmount">Monto de Descuento (GTQ)</label>
+                <input type="number" id="discountAmount" min="0" step="0.01" value="0.00" required>
+
+                <button type="submit" style="margin-top: 15px;">APLICAR DESCUENTO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="createUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2>CREAR NUEVO USUARIO</h2>
+                <span class="close-button" onclick="closeModal('createUserModal')">&times;</span>
+            </div>
+            
+            <form id="createUserForm" onsubmit="handleCreateUser(event)">
+                
+                <label for="newUserId">ID de Usuario (Mínimo 8 caracteres)</label>
+                <input type="text" id="newUserId" name="newUserId" placeholder="Ej: miusuario88" minlength="8" required>
+
+                <label for="newUserPass">Contraseña (Mínimo 6 caracteres)</label>
+                <input type="password" id="newUserPass" name="newUserPass" placeholder="******" minlength="6" required>
+                
+                <label style="margin-top: 25px; color: var(--text-color); font-size: 1em;">Permisos Habilitados</label>
+                <div class="permissions-group">
+                    <label>
+                        <input type="checkbox" name="permissions" value="inventarios" checked> 
+                        Inventarios (Ver Stock)
+                    </label>
+                    <label>
+                        <input type="checkbox" name="permissions" value="ingreso" checked> 
+                        Ingreso de Productos (Añadir Stock)
+                    </label>
+                    <label>
+                        <input type="checkbox" name="permissions" value="ventas" checked> 
+                        Ventas (Generar Transacciones)
+                    </label>
+                    <label>
+                        <input type="checkbox" name="permissions" value="reporte_ventas"> 
+                        Registro de Ventas (Historial)
+                    </label>
+                    <label>
+                        <input type="checkbox" name="permissions" value="usuarios"> 
+                        Administración de Usuarios (Crear/Eliminar)
+                    </label>
+                </div>
+                
+                <button type="submit" style="margin-top: 15px;">GUARDAR USUARIO</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="editPermissionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2 id="editPermissionsTitle">EDITAR PERMISOS</h2>
+                <span class="close-button" onclick="closeModal('editPermissionsModal')">&times;</span>
+            </div>
+            
+            <form id="editPermissionsForm" onsubmit="handleEditPermissions(event)">
+                <input type="hidden" id="editingUserId" name="editingUserId">
+                
+                <p id="currentEditingUser" class="accent-text"></p>
+                
+                <label style="margin-top: 10px; color: var(--text-color); font-size: 1em;">Permisos Habilitados</label>
+                <div id="permissionsCheckboxes" class="permissions-group">
+                    </div>
+                
+                <button type="submit" style="margin-top: 15px;">GUARDAR CAMBIOS DE PERMISOS</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2 id="changePasswordTitle">CAMBIAR CONTRASEÑA</h2>
+                <span class="close-button" onclick="closeModal('changePasswordModal')">&times;</span>
+            </div>
+            
+            <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                <input type="hidden" id="targetUserIdPass" name="targetUserIdPass">
+                
+                <p id="passwordEditingUser" class="accent-text"></p>
+
+                <label for="newPass">Nueva Contraseña (Mínimo 6 caracteres)</label>
+                <input type="password" id="newPass" name="newPass" minlength="6" required>
+                
+                <label for="confirmNewPass">Confirmar Nueva Contraseña</label>
+                <input type="password" id="confirmNewPass" name="confirmNewPass" required>
+                
+                <button type="submit" style="margin-top: 15px;">ACTUALIZAR CONTRASEÑA</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between;">
+                <h2>GENERAR REPORTE DE VENTAS</h2>
+                <span class="close-button" onclick="closeModal('reportModal')">&times;</span>
+            </div>
+            <p class="accent-text">Seleccione el rango de fechas para el reporte.</p>
+            
+            <form id="reportForm" onsubmit="handleGenerateReport(event)">
+                
+                <label for="startDate">Fecha Inicial</label>
+                <input type="date" id="startDate" name="startDate" required>
+                
+                <label for="endDate">Fecha Final</label>
+                <input type="date" id="endDate" name="endDate" required>
+                
+                <label style="margin-top: 25px; color: var(--text-color); font-size: 1em;">Opciones de Reporte</label>
+                <div class="report-options-group">
+                    <label>
+                        <input type="checkbox" id="includeModified" name="includeModified"> 
+                        Incluir Ventas Modificadas
+                    </label>
+                    <label>
+                        <input type="checkbox" id="includeDeleted" name="includeDeleted"> 
+                        Incluir Ventas Eliminadas
+                    </label>
+                </div>
+
+                <button type="submit" class="report-btn" style="width: 100%;">GENERAR PDF</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // ===================================
+        // DATOS SIMULADOS DEL SISTEMA
+        // ===================================
+        const ADMIN_USER = "freya2025";
+        const ADMIN_PASS = "Holamundo1212";
+        let nextProductId = 6; 
+        let currentDiscount = 0; 
+        const ALL_PERMISSIONS = ['inventarios', 'ingreso', 'ventas', 'reporte_ventas', 'usuarios'];
+
+        // Inventario de productos (GTQ)
+        let inventory = [
+            { id: 1, name: "Semillas Orgánicas", stock: 450, price: 115.00 }, 
+            { id: 2, name: "Fertilizante Natural", stock: 220, price: 195.50 }, 
+            { id: 3, name: "Control de Plagas", stock: 85, price: 230.00 }, 
+            { id: 4, name: "Kits de Cultivo", stock: 15, price: 380.00 },
+            { id: 5, name: "Herramientas de Jardín", stock: 50, price: 75.00 }
+        ];
+        
+        // Carrito de compras (temporal para la venta)
+        let cart = [];
+
+        // Registro de ventas almacenadas (GTQ)
+        let salesRegister = [
+            { 
+                docId: "ABCD12345", 
+                date: "2025-11-15",
+                customerName: "Cliente Ejemplo", 
+                customerNIT: "CF",
+                total: 505.00,
+                discount: 0.00,
+                items: [
+                    { id: 1, name: "Semillas Orgánicas", price: 115.00, quantity: 2 },
+                    { id: 2, name: "Fertilizante Natural", price: 195.50, quantity: 1 }
+                ]
+            },
+            { 
+                docId: "FGHI67890", 
+                date: "2025-11-16",
+                customerName: "Farmacia La Paz", 
+                customerNIT: "123456-7",
+                total: 760.00,
+                discount: 0.00,
+                items: [
+                    { id: 3, name: "Control de Plagas", price: 230.00, quantity: 2 },
+                    { id: 4, name: "Kits de Cultivo", price: 380.00, quantity: 1 }
+                ]
+            },
+            { 
+                docId: "JKLM11121", 
+                date: "2025-11-17",
+                customerName: "Taller Orgánico", 
+                customerNIT: "223344-5",
+                total: 150.00,
+                discount: 0.00,
+                items: [
+                    { id: 5, name: "Herramientas de Jardín", price: 75.00, quantity: 2 }
+                ]
+            }
+        ];
+        
+        // Registro de ventas gestionadas (modificadas o eliminadas) - NUEVO ARRAY
+        let managementRegister = [
+            {
+                docId: "MNOP13141",
+                originalId: "QRS15161",
+                date: "2025-11-14",
+                customerName: "Venta Antigua",
+                type: "ELIMINADA", // ELIMINADA o MODIFICADA
+                stockReturned: true,
+                total: 50.00,
+                managedBy: ADMIN_USER
+            }
+        ];
+
+        // Registro de usuarios y permisos (ACTUALIZADO: Añadido 'suspended')
+        let users = [
+            { 
+                id: ADMIN_USER, 
+                password: ADMIN_PASS, 
+                permissions: ALL_PERMISSIONS,
+                suspended: false
+            },
+            {
+                id: 'Vendedor123',
+                password: 'password123',
+                permissions: ['inventarios', 'ventas'],
+                suspended: false
+            },
+            {
+                id: 'Supervisor',
+                password: 'superpass',
+                permissions: ['inventarios', 'ingreso', 'reporte_ventas'],
+                suspended: false
+            }
+        ];
+        
+        // Usuario logueado actualmente
+        let loggedInUser = null; 
+
+
+        // ===================================
+        // CÓDIGO JAVASCRIPT
+        // ===================================
+        
+        // --- 1. REFERENCIAS DEL DOM ---
+        const loginForm = document.getElementById('loginForm');
+        const loginScreen = document.getElementById('login-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const mensajeError = document.getElementById('mensaje-error');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const inventoryContent = document.getElementById('inventory-content');
+        const ingresoContent = document.getElementById('ingreso-content');
+        const salesContent = document.getElementById('sales-content'); 
+        const salesRegisterContent = document.getElementById('sales-register-content'); 
+        const usersContent = document.getElementById('users-content'); 
+        
+        // --- 2. LÓGICA DE NAVEGACIÓN Y AUTENTICACIÓN ---
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+
+            // Buscar el usuario en la lista de usuarios
+            const user = users.find(u => u.id === usernameInput && u.password === passwordInput);
+
+            if (user) {
+                if (user.suspended) {
+                    mensajeError.textContent = '🚫 Acceso Denegado. Su usuario ha sido suspendido.';
+                    return;
+                }
+                
+                loggedInUser = user; // Establecer el usuario logueado
+                
+                // Ocultar login y mostrar el sistema principal
+                loginScreen.style.display = 'none';
+                mainScreen.style.display = 'block';
+                
+                // CRÍTICO: Ajustar el body para alinear el contenido principal arriba (no centrado)
+                document.body.style.justifyContent = 'flex-start';
+                document.body.style.overflow = 'auto'; // Permitir scroll en el contenido principal
+                
+                mensajeError.textContent = '';
+                // Asegura que solo se muestre el mensaje de bienvenida al ingresar
+                hideAllContent();
+                welcomeMessage.style.display = 'block';
+                
+                alert(`Bienvenido, ${loggedInUser.id}. Permisos cargados.`);
+            } else {
+                mensajeError.textContent = 'Acceso Denegado. Verifique credenciales.';
+            }
+        });
+
+        function logout() {
+            closeModal('crearProductoModal');
+            closeModal('registrarCantidadesModal');
+            closeModal('discountModal');
+            closeModal('createUserModal'); 
+            closeModal('editPermissionsModal'); // Limpiar modal
+            closeModal('changePasswordModal'); // Limpiar modal
+            closeModal('reportModal'); // Limpiar modal de reporte
+            
+            // Limpiar usuario logueado
+            loggedInUser = null;
+            
+            // Ocultar sistema principal y mostrar login
+            mainScreen.style.display = 'none';
+            loginScreen.style.display = 'flex';
+            
+            // CRÍTICO: Ajustar el body para centrar el formulario de login de nuevo
+            document.body.style.justifyContent = 'center';
+            document.body.style.overflow = 'hidden'; 
+            
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            alert('Sesión cerrada. Sistema Desconectado.');
+        }
+        
+        function hideAllContent() {
+            welcomeMessage.style.display = 'none';
+            inventoryContent.style.display = 'none';
+            ingresoContent.style.display = 'none';
+            salesContent.style.display = 'none'; 
+            salesRegisterContent.style.display = 'none'; 
+            usersContent.style.display = 'none'; 
+        }
+        
+        /**
+         * Verifica si el usuario logueado tiene un permiso específico.
+         */
+        function checkPermission(permissionName) {
+            if (!loggedInUser) return false;
+            // El administrador siempre tiene todos los permisos
+            if (loggedInUser.id === ADMIN_USER) return true; 
+            
+            return loggedInUser.permissions.includes(permissionName);
+        }
+
+        function showInventory() {
+            if (!checkPermission('inventarios')) {
+                alert("🚫 Acceso Denegado. No tiene permiso para ver Inventarios.");
+                return;
+            }
+            hideAllContent();
+            inventoryContent.style.display = 'block';
+            renderInventory(); 
+        }
+
+        function showIngreso() {
+            if (!checkPermission('ingreso')) {
+                alert("🚫 Acceso Denegado. No tiene permiso para ingresar productos.");
+                return;
+            }
+            hideAllContent();
+            ingresoContent.style.display = 'block';
+        }
+
+        function showSales() {
+            if (!checkPermission('ventas')) {
+                alert("🚫 Acceso Denegado. No tiene permiso para realizar ventas.");
+                return;
+            }
+            hideAllContent();
+            salesContent.style.display = 'flex'; 
+            renderSalesProducts(); 
+            updateCartAndTotals(); 
+        }
+        
+        function showSalesRegister() { 
+            if (!checkPermission('reporte_ventas')) {
+                alert("🚫 Acceso Denegado. No tiene permiso para ver el Registro de Ventas.");
+                return;
+            }
+            hideAllContent();
+            salesRegisterContent.style.display = 'block';
+            renderSalesRegister(); 
+        }
+        
+        function showUsers() { 
+            if (!checkPermission('usuarios') && loggedInUser.id !== ADMIN_USER) { 
+                alert("🚫 Acceso Denegado. No tiene permiso para administrar usuarios.");
+                return;
+            }
+            hideAllContent();
+            usersContent.style.display = 'block';
+            renderUsersList();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asegurarse de que solo la pantalla de login esté visible al cargar
+            mainScreen.style.display = 'none';
+            loginScreen.style.display = 'flex';
+            
+            // Establecer fechas predeterminadas en el modal de reporte
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = today;
+            document.getElementById('endDate').value = today;
+        });
+        
+        function openModal(id) {
+            // Aquí no se requiere chequeo de permisos ya que los botones están ocultos o en una vista protegida
+            if (id === 'registrarCantidadesModal') {
+                 fillProductSelect(); 
+            }
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            // Resetea el formulario al cerrar el modal (si existe)
+            document.getElementById(id).querySelector('form')?.reset();
+            
+            // Recarga la vista de donde viene
+            if (id === 'crearProductoModal' || id === 'registrarCantidadesModal') {
+                showIngreso(); 
+            }
+            if (id === 'discountModal' && salesContent.style.display === 'flex') {
+                showSales();
+            }
+            if ((id === 'createUserModal' || id === 'editPermissionsModal' || id === 'changePasswordModal') && usersContent.style.display === 'block') {
+                showUsers();
+            }
+            if (id === 'reportModal' && salesRegisterContent.style.display === 'block') {
+                showSalesRegister();
+            }
+        }
+        
+        /**
+         * Verifica si las credenciales de un administrador son correctas.
+         */
+        function authorizeAction(user, pass) {
+            // Se utiliza para acciones sensibles como editar inventario, aplicar descuentos, etc.
+            return (user === ADMIN_USER && pass === ADMIN_PASS);
+        }
+        
+        // --- 3. LÓGICA DE INVENTARIO (SIN CAMBIOS RELEVANTES) ---
+        
+        function renderInventory() {
+            const container = document.getElementById('inventory-list-container');
+            if (inventory.length === 0) {
+                container.innerHTML = '<p class="accent-text" style="text-align: center;">No hay productos en el inventario.</p>';
+                return;
+            }
+            
+            let html = '<ul class="inventory-list">';
+            inventory.forEach(item => {
+                const canEdit = checkPermission('ingreso') || checkPermission('usuarios'); // Solo admin/ingreso puede editar
+                html += `
+                    <li class="inventory-item" id="item-${item.id}">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-details">
+                            Stock: <strong>${item.stock}</strong> und. | 
+                            Precio Venta: <strong class="accent-text">GTQ ${item.price.toFixed(2)}</strong>
+                        </span>
+                        <span class="item-actions">
+                            ${canEdit ? `<button onclick="editProduct(${item.id})" class="edit-btn">✏️ Editar</button>` : ''}
+                        </span>
+                    </li>
+                `;
+            });
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+
+        function editProduct(id) {
+            // Doble chequeo de permiso para asegurar que solo usuarios con permisos sensibles puedan ejecutar esta función
+            if (!checkPermission('ingreso') && !checkPermission('usuarios')) {
+                 alert("🚫 Acceso Denegado. Solo freya2025 o un usuario con permiso de Ingreso/Usuario puede editar inventario.");
+                 return;
+            }
+            
+            // La función requiere *autorización* de administrador, aunque el usuario tenga permiso de *uso* del módulo.
+            if (!authorizeAction(prompt("Usuario Admin:"), prompt("Contraseña Admin:"))) {
+                alert("🚫 Autorización fallida. Se requiere credenciales de Administrador para modificar registros.");
+                return;
+            }
+            
+            const productIndex = inventory.findIndex(p => p.id === id);
+            if (productIndex === -1) return;
+            let product = inventory[productIndex];
+            
+            const action = prompt(
+                `Editando: ${product.name}\n` +
+                `Stock: ${product.stock}, Precio: GTQ ${product.price.toFixed(2)}\n\n` +
+                `Seleccione una acción:\n` +
+                `1. Disminuir Stock\n` +
+                `2. Cambiar Precio\n` +
+                `3. Eliminar Producto`
+            );
+
+            if (action === '1') {
+                const decreaseAmount = parseInt(prompt(`Cantidad a disminuir:`));
+                if (!isNaN(decreaseAmount) && decreaseAmount > 0 && product.stock >= decreaseAmount) {
+                    product.stock -= decreaseAmount;
+                    alert(`✅ Stock actualizado. Nuevo stock: ${product.stock}`);
+                } else if (product.stock < decreaseAmount) {
+                    alert("⚠️ Error: La cantidad a disminuir supera el stock actual.");
+                } else { alert("Operación cancelada o cantidad inválida."); }
+            } else if (action === '2') {
+                const newPrice = parseFloat(prompt(`Cambiar precio de venta de ${product.name}.\nIngrese el nuevo precio (GTQ):`));
+                if (!isNaN(newPrice) && newPrice >= 0) {
+                    product.price = parseFloat(newPrice.toFixed(2));
+                    alert(`✅ Precio actualizado. Nuevo precio: GTQ ${product.price.toFixed(2)}`);
+                } else { alert("Operación de precio cancelada o valor inválido."); }
+            } else if (action === '3') {
+                const confirmDelete = confirm(`⚠️ ADVERTENCIA: ¿Está seguro que desea ELIMINAR ${product.name} permanentemente?`);
+                if (confirmDelete) {
+                    inventory.splice(productIndex, 1);
+                    alert(`🗑️ ${product.name} ha sido eliminado del inventario.`);
+                } else { alert("Eliminación cancelada."); }
+            } else if (action !== null) { alert("Opción no válida."); }
+
+            renderInventory();
+        }
+
+        // --- 4. LÓGICA DE INGRESO DE PRODUCTOS (SIN CAMBIOS RELEVANTES) ---
+        
+        function handleCreateProduct(event) {
+            event.preventDefault();
+            const form = event.target;
+            const nombre = form.newProductName.value.trim();
+            
+            if (inventory.some(p => p.name.toLowerCase() === nombre.toLowerCase())) {
+                alert(`⚠️ Error: El producto "${nombre}" ya existe.`);
+                return;
+            }
+
+            inventory.push({ 
+                id: nextProductId++, 
+                name: nombre, 
+                stock: 0, 
+                price: 0.00 
+            });
+
+            alert(`✅ Producto "${nombre}" creado exitosamente. Stock inicial: 0.`);
+            closeModal('crearProductoModal');
+        }
+
+        function fillProductSelect() {
+            const select = document.getElementById('selectProduct');
+            select.innerHTML = '<option value="" disabled selected>-- Seleccione Producto --</option>';
+
+            inventory.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = `${item.name} (Stock actual: ${item.stock})`;
+                select.appendChild(option);
+            });
+            calculateCost(); 
+        }
+        
+        function calculateCost() {
+            const cantidad = parseFloat(document.getElementById('cantidad').value) || 0;
+            const costoUnitario = parseFloat(document.getElementById('costoUnitario').value) || 0;
+            const total = cantidad * costoUnitario;
+            
+            document.getElementById('costoTotalDisplay').textContent = `GTQ ${total.toFixed(2)}`;
+        }
+
+        function handleRegisterStock(event) {
+            event.preventDefault(); 
+            const form = event.target;
+            const selectedId = parseInt(form.selectProduct.value);
+            const cantidad = parseInt(form.cantidad.value);
+            const precioVenta = parseFloat(form.precioVenta.value);
+            
+            const productIndex = inventory.findIndex(p => p.id === selectedId);
+            
+            if (productIndex === -1) {
+                alert("Error: Producto no encontrado.");
+                return;
+            }
+
+            let product = inventory[productIndex];
+            
+            product.stock += cantidad;
+            product.price = parseFloat(precioVenta.toFixed(2));
+            
+            alert(`✅ Stock de ${product.name} actualizado. Stock total: ${product.stock} und.`);
+            
+            closeModal('registrarCantidadesModal'); 
+            
+            if (inventoryContent.style.display === 'block') {
+                renderInventory();
+            }
+        }
+
+        // --- 5. LÓGICA DE VENTAS (SIN CAMBIOS RELEVANTES) ---
+
+        function renderSalesProducts(filter = '') {
+            const container = document.getElementById('available-products-list');
+            const available = inventory.filter(p => p.stock > 0 && p.name.toLowerCase().includes(filter.toLowerCase()));
+            
+            if (available.length === 0) {
+                container.innerHTML = '<p style="color: #999; text-align: center;">No hay productos disponibles (stock 0) o no coinciden con la búsqueda.</p>';
+                return;
+            }
+
+            let html = '';
+            available.forEach(item => {
+                html += `
+                    <div class="inventory-item">
+                        <span style="width: 50%;">
+                            <strong>${item.name}</strong> 
+                            <span style="color: #888; display: block; font-size: 0.8em;">(Stock: ${item.stock})</span>
+                        </span>
+                        <span style="width: 30%; text-align: right;">GTQ ${item.price.toFixed(2)}</span>
+                        <button onclick="addToCart(${item.id})" class="add-to-cart-btn">Añadir</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function addToCart(productId) {
+            const product = inventory.find(p => p.id === productId);
+            if (!product || product.stock <= 0) {
+                alert('⚠️ Stock insuficiente.');
+                return;
+            }
+
+            const quantity = parseInt(prompt(`Ingrese la cantidad a vender de ${product.name} (Max: ${product.stock}):`));
+            
+            if (isNaN(quantity) || quantity <= 0 || quantity > product.stock) {
+                alert('Cantidad inválida o superior al stock.');
+                return;
+            }
+
+            const cartItem = cart.find(item => item.id === productId);
+            if (cartItem) {
+                if (cartItem.quantity + quantity > product.stock) {
+                     alert('Cantidad total en el carrito excede el stock.');
+                     return;
+                }
+                cartItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity
+                });
+            }
+
+            updateCartAndTotals();
+        }
+
+        function updateCartAndTotals() {
+            const cartList = document.getElementById('cart-items');
+            const subtotalDisplay = document.getElementById('subtotalDisplay');
+            const discountDisplay = document.getElementById('discountDisplay');
+            const totalDisplay = document.getElementById('totalDisplay');
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<li style="color: #999;">Aún no hay productos en el carrito.</li>';
+                subtotalDisplay.textContent = 'GTQ 0.00';
+                totalDisplay.textContent = 'GTQ 0.00';
+                discountDisplay.textContent = 'GTQ 0.00';
+                currentDiscount = 0;
+                return;
+            }
+
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let html = '';
+            cart.forEach(item => {
+                const lineTotal = item.price * item.quantity;
+                html += `
+                    <li class="cart-item">
+                        <span class="cart-item-name">${item.name}</span>
+                        <span style="text-align: center;">${item.quantity} x GTQ ${item.price.toFixed(2)}</span>
+                        <span style="text-align: right;">GTQ ${lineTotal.toFixed(2)}</span>
+                        <button onclick="removeItemFromCart(${item.id})" style="padding: 2px 5px; background: var(--error-color); color: white; border: none; font-size: 0.7em; margin: 0; border-radius: 4px;">X</button>
+                    </li>
+                `;
+            });
+
+            cartList.innerHTML = html;
+            
+            // Asegurar que el descuento no sea mayor al subtotal
+            currentDiscount = Math.min(currentDiscount, subtotal);
+            const total = subtotal - currentDiscount;
+
+            subtotalDisplay.textContent = `GTQ ${subtotal.toFixed(2)}`;
+            discountDisplay.textContent = `GTQ ${currentDiscount.toFixed(2)}`;
+            totalDisplay.textContent = `GTQ ${total.toFixed(2)}`;
+        }
+
+        function removeItemFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            // Si el carrito se vacía, el descuento debe resetearse
+            if (cart.length === 0) {
+                 currentDiscount = 0;
+            }
+            updateCartAndTotals();
+        }
+
+        function autocomplete(inputValue) {
+            const listContainer = document.getElementById('product-autocomplete-list');
+            listContainer.innerHTML = ''; 
+            
+            // Volver a renderizar la lista completa si el campo de búsqueda se vacía
+            if (!inputValue) {
+                renderSalesProducts(); 
+                return false;
+            }
+            
+            // Simular búsqueda y renderizar solo los productos disponibles que coinciden
+            renderSalesProducts(inputValue); 
+        }
+
+        function handleDiscountAuthorization(event) {
+            event.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            const discount = parseFloat(document.getElementById('discountAmount').value);
+
+            if (!authorizeAction(user, pass)) {
+                alert("🚫 Autorización fallida. Solo freya2025 puede aplicar descuentos.");
+                return;
+            }
+            
+            if (discount < 0 || isNaN(discount)) {
+                 alert("El monto del descuento debe ser un valor positivo.");
+                 return;
+            }
+
+            // Aplicar descuento
+            currentDiscount = discount;
+            updateCartAndTotals();
+            alert(`✅ Descuento de GTQ ${discount.toFixed(2)} aplicado por ${user}.`);
+            closeModal('discountModal');
+        }
+
+        /**
+         * Maneja el proceso final de la venta (reducir stock y registrar).
+         */
+        function handleSale(event) {
+            event.preventDefault();
+            
+            if (cart.length === 0) {
+                alert("⚠️ No puede generar una venta sin productos en el carrito.");
+                return;
+            }
+
+            const customerName = document.getElementById('customerName').value;
+            const customerNIT = document.getElementById('customerNIT').value;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal - currentDiscount;
+            
+            const confirmSale = confirm(`¿Confirma la venta al cliente ${customerName} por un TOTAL de GTQ ${total.toFixed(2)}?\nSe generará el Comprobante de Venta.`);
+
+            if (confirmSale) {
+                // 1. Reducir Stock
+                cart.forEach(cartItem => {
+                    const inventoryIndex = inventory.findIndex(p => p.id === cartItem.id);
+                    if (inventoryIndex !== -1) {
+                        inventory[inventoryIndex].stock -= cartItem.quantity;
+                    }
+                });
+                
+                // 2. Generar ID y Registrar Venta
+                const saleId = generateAlphanumericID(true); // Genera 5L+5N
+                const today = new Date().toISOString().split('T')[0];
+
+                salesRegister.push({
+                    docId: saleId,
+                    date: today,
+                    customerName: customerName,
+                    customerNIT: customerNIT,
+                    total: total,
+                    discount: currentDiscount,
+                    items: [...cart] // Copia los items del carrito
+                });
+
+                // 3. Generar Comprobante de Venta PDF
+                generateInvoicePDF(customerName, customerNIT, total, saleId, cart, currentDiscount);
+                
+                // 4. Limpiar y Actualizar
+                cart = [];
+                currentDiscount = 0;
+                document.getElementById('salesForm').reset();
+                showSales(); 
+
+                alert(`🎉 Venta generada exitosamente! Stock actualizado. Revise el Comprobante de Venta.`);
+            }
+        }
+
+        /**
+         * Genera un ID alfanumérico de 5 letras y 5 números (true) o 4 letras y 4 números (false).
+         */
+        function generateAlphanumericID(isLong = true) {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            let id = '';
+
+            const letterCount = isLong ? 5 : 4;
+            const numberCount = isLong ? 5 : 4;
+
+            // Letras
+            for (let i = 0; i < letterCount; i++) {
+                id += letters.charAt(Math.floor(Math.random() * letters.length));
+            }
+            // Números
+            for (let i = 0; i < numberCount; i++) {
+                id += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+            return id;
+        }
+
+        /**
+         * Simula la generación de un documento PDF de Comprobante de Venta.
+         */
+        function generateInvoicePDF(customerName, customerNIT, finalTotal, saleId, items, discountAmount) {
+            const today = new Date().toLocaleDateString('es-GT');
+            
+            let detailRows = '';
+            let subtotal = 0;
+            items.forEach(item => {
+                const lineTotal = item.price * item.quantity;
+                subtotal += lineTotal;
+                detailRows += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td align="center">${item.quantity}</td>
+                        <td align="right">GTQ ${item.price.toFixed(2)}</td>
+                        <td align="right">GTQ ${lineTotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            const pdfContent = `
+                <html>
+                <head>
+                    <title>Comprobante ${saleId}</title>
+                    <style>
+                        body { font-family: sans-serif; margin: 0; padding: 20px; font-size: 10pt; }
+                        h3 { text-align: center; color: #388E3C; margin-top: 0; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { border: 1px solid #ccc; padding: 6px; }
+                        th { background-color: #f0f0f0; }
+                        .summary-box { border: 2px solid #388E3C; padding: 10px; margin-top: 20px; text-align: right; }
+                        .footer { text-align: center; margin-top: 30px; font-size: 8pt; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <h3>FREYAORGANIC - COMPROBANTE DE VENTA</h3>
+                    <p style="text-align: right;">**DOCUMENTO N° ${saleId}**<br>Fecha: ${today}</p>
+                    
+                    <table style="border: none;">
+                        <tr style="border: none;">
+                            <td style="border: none; padding: 2px;">**Cliente:** ${customerName}</td>
+                            <td style="border: none; padding: 2px;">**NIT/CF:** ${customerNIT}</td>
+                        </tr>
+                    </table>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th width="10%">Cantidad</th>
+                                <th width="20%">Precio Unitario</th>
+                                <th width="20%">Total Línea</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${detailRows}
+                        </tbody>
+                    </table>
+
+                    <div class="summary-box">
+                        <p>Subtotal: GTQ ${subtotal.toFixed(2)}</p>
+                        <p style="color: red;">Descuento: GTQ ${discountAmount.toFixed(2)}</p>
+                        <p style="font-size: 14pt; font-weight: bold;">TOTAL PAGADO: GTQ ${finalTotal.toFixed(2)}</p>
+                    </div>
+
+                    <div class="footer">
+                        Gracias por su compra en FreyaOrganic.<br>
+                        Este no es un documento tributario. Documento generado por el Sistema Operativo.
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const newWindow = window.open();
+            newWindow.document.write(pdfContent);
+            newWindow.document.close();
+            newWindow.document.title = `COMPROBANTE_${saleId}`; 
+        }
+
+        // --- 6. LÓGICA DE REGISTRO DE VENTAS ---
+
+        function renderSalesRegister() {
+            const container = document.getElementById('sales-register-list-container');
+            if (salesRegister.length === 0) {
+                container.innerHTML = '<p class="accent-text" style="text-align: center;">No hay ventas registradas aún.</p>';
+                return;
+            }
+
+            let html = `
+                <table class="sales-table">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #8BC34A;">
+                            <th style="padding: 10px;">ID Doc.</th>
+                            <th style="padding: 10px;">Fecha</th>
+                            <th style="padding: 10px;">Cliente</th>
+                            <th style="padding: 10px; text-align: right;">Total</th>
+                            <th style="padding: 10px; width: 150px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            salesRegister.forEach((sale, index) => {
+                const canManage = checkPermission('usuarios'); // Solo administrador puede gestionar
+                html += `
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <td style="padding: 10px;">${sale.docId}</td>
+                        <td style="padding: 10px;">${sale.date}</td>
+                        <td style="padding: 10px;">${sale.customerName}</td>
+                        <td style="padding: 10px; text-align: right; color: var(--success-color);">GTQ ${sale.total.toFixed(2)}</td>
+                        <td style="padding: 10px;">
+                            ${canManage ? `
+                                <button onclick="openSaleManagement(${index})" style="padding: 5px 10px; font-size: 0.8em; margin: 0 5px;">
+                                    ⚙️ Gestionar
+                                </button>
+                            ` : 'N/A'}
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        function openSaleManagement(index) {
+            const sale = salesRegister[index];
+            if (!sale) return;
+
+            const action = prompt(
+                `Gestión de Venta N° ${sale.docId} - Total: GTQ ${sale.total.toFixed(2)}\n` +
+                `1. Modificar Venta\n` +
+                `2. Eliminar Venta`
+            );
+            
+            if (action === '1') {
+                if (!authorizeAction(prompt("Usuario Admin:"), prompt("Contraseña Admin:"))) {
+                    alert("🚫 Autorización fallida. No se puede modificar. (Solo freya2025)");
+                    return;
+                }
+                modifySale(index);
+            } else if (action === '2') {
+                if (!authorizeAction(prompt("Usuario Admin:"), prompt("Contraseña Admin:"))) {
+                    alert("🚫 Autorización fallida. No se puede eliminar. (Solo freya2025)");
+                    return;
+                }
+                deleteSale(index);
+            } else if (action !== null) {
+                alert("Opción no válida.");
+            }
+        }
+
+        function modifySale(index) {
+            const sale = salesRegister[index];
+
+            const returnStock = confirm(
+                `MODIFICAR VENTA ${sale.docId}\n` +
+                `¿Desea devolver los productos al inventario antes de modificarla?\n` +
+                `Aceptar: DEVOLVER stock. Cancelar: NO DEVOLVER stock.`
+            );
+
+            // 1. Devolver stock si es necesario
+            if (returnStock) {
+                returnStockForSale(sale); 
+            }
+
+            // 2. Registrar la gestión en el nuevo array
+            managementRegister.push({
+                docId: generateAlphanumericID(false),
+                originalId: sale.docId,
+                date: new Date().toISOString().split('T')[0],
+                customerName: sale.customerName,
+                type: "MODIFICADA",
+                stockReturned: returnStock,
+                total: sale.total,
+                managedBy: loggedInUser.id || 'N/A'
+            });
+
+            // 3. Eliminar del registro principal
+            salesRegister.splice(index, 1);
+            
+            // 4. Generar respaldo y notificar
+            generateManagementPDF(sale.docId, "MODIFICADA", returnStock);
+            
+            alert(`📝 Venta ${sale.docId} marcada como MODIFICADA. Registro eliminado del historial principal. Se generó PDF de Modificación.`);
+            renderSalesRegister();
+            if (inventoryContent.style.display === 'block') renderInventory();
+        }
+
+        function deleteSale(index) {
+            const sale = salesRegister[index];
+
+            const returnStock = confirm(
+                `ELIMINAR VENTA ${sale.docId} - TOTAL GTQ ${sale.total.toFixed(2)}\n` +
+                `¿Desea devolver los productos al inventario?\n` +
+                `Aceptar: DEVOLVER stock. Cancelar: NO DEVOLVER stock.`
+            );
+
+            // 1. Devolver stock si es necesario
+            if (returnStock) {
+                returnStockForSale(sale);
+            }
+            
+            // 2. Registrar la gestión en el nuevo array
+            managementRegister.push({
+                docId: generateAlphanumericID(false),
+                originalId: sale.docId,
+                date: new Date().toISOString().split('T')[0],
+                customerName: sale.customerName,
+                type: "ELIMINADA",
+                stockReturned: returnStock,
+                total: sale.total,
+                managedBy: loggedInUser.id || 'N/A'
+            });
+
+            // 3. Eliminar del registro principal
+            salesRegister.splice(index, 1);
+
+            // 4. Generar respaldo y notificar
+            generateManagementPDF(sale.docId, "ELIMINADA", returnStock);
+
+            alert(`🗑️ Venta ${sale.docId} eliminada del registro. Se generó PDF de Eliminación.`);
+            renderSalesRegister();
+            if (inventoryContent.style.display === 'block') renderInventory();
+        }
+        
+        /**
+         * Realiza la devolución de stock al inventario.
+         */
+        function returnStockForSale(sale) {
+            sale.items.forEach(item => {
+                const inventoryItem = inventory.find(p => p.id === item.id);
+                if (inventoryItem) {
+                    inventoryItem.stock += item.quantity;
+                }
+            });
+        }
+        
+        /**
+         * Genera un PDF de respaldo para la gestión (Modificación/Eliminación).
+         */
+        function generateManagementPDF(originalId, type, stockReturned) {
+            const docId = generateAlphanumericID(false); 
+            const today = new Date().toLocaleDateString('es-GT');
+            const returnStatus = stockReturned ? "SÍ FUE DEVUELTO" : "NO FUE DEVUELTO";
+            
+            const pdfContent = `
+                <html>
+                <head>
+                    <title>REPORTE DE GESTIÓN ${docId}</title>
+                    <style>
+                        body { font-family: sans-serif; padding: 20px; font-size: 10pt; }
+                        h3 { text-align: center; color: ${type === 'ELIMINADA' ? '#D32F2F' : '#FF9900'}; margin-top: 0; }
+                        .info-box { border: 1px solid #ccc; padding: 15px; margin-top: 20px; }
+                        .footer { text-align: center; margin-top: 30px; font-size: 8pt; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <h3>REPORTE DE GESTIÓN DE VENTA - ${type}</h3>
+                    <p style="text-align: right;">**DOCUMENTO DE GESTIÓN N° ${docId}**<br>Fecha de Gestión: ${today}</p>
+                    
+                    <div class="info-box">
+                        <p><strong>ID de Venta Original:</strong> ${originalId}</p>
+                        <p><strong>Tipo de Gestión:</strong> **${type}**</p>
+                        <p><strong>Stock Devuelto al Inventario:</strong> **${returnStatus}**</p>
+                        <p style="font-size: 9pt; color: #666;">Gestionado por: ${loggedInUser.id}</p>
+                    </div>
+
+                    <p>Este documento certifica que la venta original N° ${originalId} fue ${type}.</p>
+
+                    <div class="footer">
+                        Este documento de respaldo no tiene valor fiscal.<br>
+                        Documento generado por el Sistema Operativo FreyaOrganic.
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const newWindow = window.open();
+            newWindow.document.write(pdfContent);
+            newWindow.document.close();
+            newWindow.document.title = `GESTION_${type}_${docId}`;
+        }
+        
+        // --- 7. LÓGICA DE GENERACIÓN DE REPORTES (NUEVO) ---
+        
+        function handleGenerateReport(event) {
+            event.preventDefault();
+            
+            const startDateStr = document.getElementById('startDate').value;
+            const endDateStr = document.getElementById('endDate').value;
+            const includeModified = document.getElementById('includeModified').checked;
+            const includeDeleted = document.getElementById('includeDeleted').checked;
+            
+            if (!startDateStr || !endDateStr) {
+                alert("Debe seleccionar una fecha inicial y una fecha final.");
+                return;
+            }
+            
+            const startDate = new Date(startDateStr);
+            const endDate = new Date(endDateStr);
+            
+            if (startDate > endDate) {
+                alert("La fecha inicial no puede ser posterior a la fecha final.");
+                return;
+            }
+            
+            closeModal('reportModal');
+            
+            // 1. Filtrar ventas (Transacciones limpias)
+            const filteredSales = salesRegister.filter(sale => {
+                const saleDate = new Date(sale.date);
+                return saleDate >= startDate && saleDate <= endDate;
+            });
+            
+            // 2. Filtrar gestiones
+            const modifiedSales = managementRegister.filter(man => {
+                if (man.type !== 'MODIFICADA' || !includeModified) return false;
+                const manDate = new Date(man.date);
+                return manDate >= startDate && manDate <= endDate;
+            });
+            
+            const deletedSales = managementRegister.filter(man => {
+                if (man.type !== 'ELIMINADA' || !includeDeleted) return false;
+                const manDate = new Date(man.date);
+                return manDate >= startDate && manDate <= endDate;
+            });
+            
+            if (filteredSales.length === 0 && modifiedSales.length === 0 && deletedSales.length === 0) {
+                 alert("⚠️ No se encontraron registros de ventas ni gestiones en el rango de fechas seleccionado.");
+                 return;
+            }
+
+            generateSalesPDF(startDateStr, endDateStr, filteredSales, modifiedSales, deletedSales);
+        }
+        
+        /**
+         * Genera el PDF de Reporte de Ventas.
+         */
+        function generateSalesPDF(startDateStr, endDateStr, sales, modified, deleted) {
+            const today = new Date().toLocaleDateString('es-GT');
+            
+            let totalGeneral = sales.reduce((sum, s) => sum + s.total, 0);
+            
+            // --- TABLA DE VENTAS NORMALES ---
+            let salesTableRows = '';
+            if (sales.length > 0) {
+                salesTableRows = sales.map(sale => `
+                    <tr>
+                        <td>${sale.date}</td>
+                        <td>${sale.docId}</td>
+                        <td>${sale.customerName}</td>
+                        <td align="right">GTQ ${sale.total.toFixed(2)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                 salesTableRows = '<tr><td colspan="4" align="center">No hay ventas originales en este rango.</td></tr>';
+            }
+            
+            // --- TABLA DE VENTAS MODIFICADAS ---
+            let modifiedTableRows = '';
+            if (modified.length > 0) {
+                modifiedTableRows = modified.map(m => `
+                    <tr style="color: #FF9900;">
+                        <td>${m.date}</td>
+                        <td>${m.originalId}</td>
+                        <td>${m.customerName}</td>
+                        <td align="right">GTQ ${m.total.toFixed(2)}</td>
+                        <td>Modificado</td>
+                    </tr>
+                `).join('');
+            } else if (document.getElementById('includeModified').checked) {
+                 modifiedTableRows = '<tr><td colspan="5" align="center">No se encontraron ventas Modificadas.</td></tr>';
+            }
+            
+            // --- TABLA DE VENTAS ELIMINADAS ---
+            let deletedTableRows = '';
+            if (deleted.length > 0) {
+                deletedTableRows = deleted.map(d => `
+                    <tr style="color: #D32F2F;">
+                        <td>${d.date}</td>
+                        <td>${d.originalId}</td>
+                        <td>${d.customerName}</td>
+                        <td align="right">GTQ ${d.total.toFixed(2)}</td>
+                        <td>Eliminado</td>
+                    </tr>
+                `).join('');
+            } else if (document.getElementById('includeDeleted').checked) {
+                 deletedTableRows = '<tr><td colspan="5" align="center">No se encontraron ventas Eliminadas.</td></tr>';
+            }
+            
+            const pdfContent = `
+                <html>
+                <head>
+                    <title>Reporte de Ventas ${startDateStr} a ${endDateStr}</title>
+                    <style>
+                        body { font-family: sans-serif; margin: 0; padding: 20px; font-size: 10pt; }
+                        h2 { text-align: center; color: #388E3C; margin-top: 0; }
+                        h3 { color: #8BC34A; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        th, td { border: 1px solid #ccc; padding: 6px; }
+                        th { background-color: #f0f0f0; }
+                        .summary { margin-top: 25px; padding: 15px; border: 2px solid #388E3C; background-color: #f9fff5; text-align: right; }
+                        .footer { text-align: center; margin-top: 30px; font-size: 8pt; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <h2>REPORTE CONSOLIDADO DE VENTAS FREYAORGANIC</h2>
+                    <p style="text-align: center;">**PERIODO:** ${startDateStr} al ${endDateStr}</p>
+                    <p style="text-align: right;">Generado el: ${today} por: ${loggedInUser.id}</p>
+                    
+                    <h3>Ventas Registradas (Transacciones Finales)</h3>
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Fecha</th>
+                                <th width="20%">ID Doc.</th>
+                                <th width="45%">Cliente</th>
+                                <th width="20%" align="right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${salesTableRows}
+                        </tbody>
+                    </table>
+                    
+                    <div class="summary">
+                        <strong>TOTAL VENDIDO (Neto):</strong> <span style="font-size: 14pt; color: #388E3C;">GTQ ${totalGeneral.toFixed(2)}</span>
+                    </div>
+
+                    <h3>Ventas Gestionadas (Modificadas)</h3>
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Fecha Gestión</th>
+                                <th width="20%">ID Original</th>
+                                <th width="30%">Cliente</th>
+                                <th width="15%" align="right">Total Venta</th>
+                                <th width="20%">Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${modifiedTableRows}
+                        </tbody>
+                    </table>
+                    
+                    <h3>Ventas Gestionadas (Eliminadas)</h3>
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Fecha Gestión</th>
+                                <th width="20%">ID Original</th>
+                                <th width="30%">Cliente</th>
+                                <th width="15%" align="right">Total Venta</th>
+                                <th width="20%">Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${deletedTableRows}
+                        </tbody>
+                    </table>
+
+                    <div class="footer">
+                        Este es un reporte operativo interno de FreyaOrganic.<br>
+                        Confidencial.
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const newWindow = window.open();
+            newWindow.document.write(pdfContent);
+            newWindow.document.close();
+            newWindow.document.title = `REPORTE_VENTAS_${startDateStr}_${endDateStr}`;
+        }
+        
+        // --- 8. LÓGICA DE USUARIOS (SIN CAMBIOS RELEVANTES) ---
+        
+        function renderUsersList() {
+            const container = document.getElementById('users-list-container');
+            
+            let html = `
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID de Usuario</th>
+                            <th>Permisos</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            users.forEach((user, index) => {
+                const isAdministrator = user.id === ADMIN_USER;
+                
+                // Mapeo para nombres amigables de permisos
+                const userPermissions = isAdministrator ? 
+                    '<span class="accent-text">ADMINISTRADOR TOTAL</span>' : 
+                    user.permissions.map(p => {
+                        const map = {
+                            inventarios: 'Inventario',
+                            ingreso: 'Ingreso Prod.',
+                            ventas: 'Ventas',
+                            reporte_ventas: 'Reportes',
+                            usuarios: 'Usuarios'
+                        };
+                        return map[p] || p;
+                    }).join(', ');
+                
+                // Definir estado y color
+                let statusText = '';
+                let statusColor = '';
+                if (isAdministrator) {
+                    statusText = '🔑 Máximo';
+                    statusColor = 'var(--error-color)';
+                } else if (user.suspended) {
+                    statusText = '⛔ Suspendido';
+                    statusColor = 'var(--warning-color)';
+                } else {
+                    statusText = '✅ Activo';
+                    statusColor = 'var(--success-color)';
+                }
+                
+                // Botón de gestión
+                const manageButton = `
+                    <button onclick="manageUser('${user.id}')" class="manage-btn">
+                        ${isAdministrator ? '🔒 Cambiar Contraseña' : '⚙️ Gestionar'}
+                    </button>
+                `;
+                
+                html += `
+                    <tr>
+                        <td><strong>${user.id}</strong></td>
+                        <td>${userPermissions}</td>
+                        <td style="color: ${statusColor};"><strong>${statusText}</strong></td>
+                        <td>${manageButton}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        function handleCreateUser(event) {
+            event.preventDefault();
+            
+            if (!checkPermission('usuarios')) {
+                 alert("🚫 Acceso Denegado. Solo freya2025 o un usuario con permiso de Usuarios puede crear nuevos usuarios.");
+                 return;
+            }
+
+            const form = event.target;
+            const newUserId = form.newUserId.value.trim();
+            const newUserPass = form.newUserPass.value;
+            const selectedPermissions = Array.from(form.querySelectorAll('input[name="permissions"]:checked')).map(cb => cb.value);
+
+            // Validaciones
+            if (newUserId.length < 8) {
+                alert("⚠️ Error: El ID de usuario debe tener al menos 8 caracteres.");
+                return;
+            }
+            if (newUserPass.length < 6) {
+                alert("⚠️ Error: La contraseña debe tener al menos 6 caracteres.");
+                return;
+            }
+            if (users.some(u => u.id === newUserId)) {
+                alert(`⚠️ Error: El usuario "${newUserId}" ya existe.`);
+                return;
+            }
+            
+            // Crear el nuevo usuario
+            const newUser = {
+                id: newUserId,
+                password: newUserPass,
+                permissions: selectedPermissions,
+                suspended: false
+            };
+            
+            users.push(newUser);
+            
+            alert(`✅ Usuario ${newUserId} creado exitosamente.`);
+            
+            closeModal('createUserModal');
+            renderUsersList(); 
+        }
+        
+        /**
+         * Función principal de gestión de usuarios.
+         */
+        function manageUser(userId) {
+            const userIndex = users.findIndex(u => u.id === userId);
+            const user = users[userIndex];
+            
+            if (user.id === ADMIN_USER) {
+                // Única acción permitida para freya2025: Cambiar contraseña
+                setupChangePasswordModal(user.id);
+                return;
+            }
+            
+            // Chequeo de permisos para otros usuarios
+            if (!checkPermission('usuarios')) {
+                alert("🚫 Acceso Denegado. Solo usuarios con permiso 'Administración de Usuarios' o freya2025 pueden gestionar otros perfiles.");
+                return;
+            }
+            
+            const suspensionAction = user.suspended ? `Activar (2)` : `Suspender (2)`;
+
+            const action = prompt(
+                `Gestión de Usuario: ${user.id}\n` +
+                `1. Modificar Permisos\n` +
+                `${suspensionAction}\n` +
+                `3. Eliminar Usuario\n` +
+                `4. Cambiar Contraseña`
+            );
+
+            switch (action) {
+                case '1':
+                    setupEditPermissionsModal(user.id);
+                    break;
+                case '2':
+                    toggleSuspension(user.id);
+                    break;
+                case '3':
+                    deleteUser(user.id);
+                    break;
+                case '4':
+                    setupChangePasswordModal(user.id);
+                    break;
+                case null:
+                    // Cancelado
+                    break;
+                default:
+                    alert("Opción no válida.");
+            }
+        }
+        
+        /**
+         * Modifica el estado de suspensión de un usuario.
+         */
+        function toggleSuspension(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user || user.id === ADMIN_USER) {
+                alert("🚫 No se puede suspender al administrador principal.");
+                return;
+            }
+
+            const actionText = user.suspended ? 'activar' : 'suspender';
+            const confirmAction = confirm(`¿Está seguro que desea ${actionText} el usuario ${user.id}?`);
+            
+            if (confirmAction) {
+                user.suspended = !user.suspended;
+                alert(`✅ Usuario ${user.id} ha sido ${user.suspended ? 'SUSPENDIDO' : 'ACTIVADO'}.`);
+                renderUsersList();
+                
+                // Si el usuario suspendido era el logueado, forzar logout
+                if (loggedInUser.id === userId) {
+                    alert("Su propio usuario ha sido suspendido. Cerrando sesión...");
+                    logout();
+                }
+            }
+        }
+        
+        /**
+         * Elimina un usuario del sistema.
+         */
+        function deleteUser(userId) {
+            const userIndex = users.findIndex(u => u.id === userId);
+            const user = users[userIndex];
+            
+            if (!user || user.id === ADMIN_USER) {
+                alert("🚫 No se puede eliminar al administrador principal.");
+                return;
+            }
+
+            const confirmAction = prompt(`⚠️ Escriba "ELIMINAR ${userId}" para confirmar la eliminación de este usuario:`);
+
+            if (confirmAction === `ELIMINAR ${userId}`) {
+                users.splice(userIndex, 1);
+                alert(`🗑️ Usuario ${userId} ha sido eliminado permanentemente.`);
+                renderUsersList();
+            } else {
+                alert("Eliminación cancelada o código de confirmación incorrecto.");
+            }
+        }
+        
+        // --- LÓGICA DE MODAL DE PERMISOS ---
+        
+        /**
+         * Prepara y abre el modal de edición de permisos.
+         */
+        function setupEditPermissionsModal(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            document.getElementById('editingUserId').value = userId;
+            document.getElementById('editPermissionsTitle').textContent = `EDITAR PERMISOS DE ${userId.toUpperCase()}`;
+            document.getElementById('currentEditingUser').textContent = `Actualmente editando: ${userId}`;
+            
+            const checkboxContainer = document.getElementById('permissionsCheckboxes');
+            checkboxContainer.innerHTML = '';
+            
+            const permissionNames = {
+                inventarios: 'Inventarios (Ver Stock)',
+                ingreso: 'Ingreso de Productos (Añadir Stock)',
+                ventas: 'Ventas (Generar Transacciones)',
+                reporte_ventas: 'Registro de Ventas (Historial)',
+                usuarios: 'Administración de Usuarios (Crear/Eliminar)'
+            };
+            
+            ALL_PERMISSIONS.forEach(perm => {
+                const isChecked = user.permissions.includes(perm) ? 'checked' : '';
+                const label = document.createElement('label');
+                label.innerHTML = `
+                    <input type="checkbox" name="permissions" value="${perm}" ${isChecked}> 
+                    ${permissionNames[perm] || perm}
+                `;
+                checkboxContainer.appendChild(label);
+            });
+            
+            openModal('editPermissionsModal');
+        }
+
+        /**
+         * Maneja el envío del formulario de modificación de permisos.
+         */
+        function handleEditPermissions(event) {
+            event.preventDefault();
+            const form = event.target;
+            const userId = form.editingUserId.value;
+            const selectedPermissions = Array.from(form.querySelectorAll('input[name="permissions"]:checked')).map(cb => cb.value);
+
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.permissions = selectedPermissions;
+                alert(`✅ Permisos de ${userId} actualizados: ${selectedPermissions.join(', ')}.`);
+                
+                // Si el usuario logueado era el modificado, forzar logout para recargar sus permisos
+                if (loggedInUser.id === userId) {
+                    alert("Sus propios permisos han sido modificados. Se requiere iniciar sesión de nuevo.");
+                    logout();
+                }
+            } else {
+                alert("Error: Usuario no encontrado.");
+            }
+            
+            closeModal('editPermissionsModal');
+        }
+        
+        // --- LÓGICA DE CAMBIO DE CONTRASEÑA ---
+        
+        /**
+         * Prepara y abre el modal de cambio de contraseña.
+         */
+        function setupChangePasswordModal(userId) {
+            document.getElementById('targetUserIdPass').value = userId;
+            document.getElementById('passwordEditingUser').textContent = `Cambiando contraseña para: ${userId}`;
+            openModal('changePasswordModal');
+        }
+        
+        /**
+         * Maneja el envío del formulario de cambio de contraseña.
+         */
+        function handleChangePassword(event) {
+            event.preventDefault();
+            const form = event.target;
+            const userId = form.targetUserIdPass.value;
+            const newPass = form.newPass.value;
+            const confirmNewPass = form.confirmNewPass.value;
+            
+            if (newPass.length < 6) {
+                alert("⚠️ Error: La nueva contraseña debe tener al menos 6 caracteres.");
+                return;
+            }
+
+            if (newPass !== confirmNewPass) {
+                alert("⚠️ Error: Las contraseñas no coinciden.");
+                return;
+            }
+
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.password = newPass;
+                alert(`✅ Contraseña de ${userId} actualizada exitosamente.`);
+                
+                // Si el administrador cambió su propia contraseña, notificar y mantener sesión.
+                if (userId === ADMIN_USER) {
+                    // Nota: En un sistema real, el ADMIN_PASS global debería actualizarse en la base de datos. Aquí simulamos la actualización en el array 'users'.
+                }
+            } else {
+                alert("Error: Usuario no encontrado.");
+            }
+
+            closeModal('changePasswordModal');
+        }
+
+        // --- 9. FUNCIÓN DE NAVEGACIÓN DOCK (ACTUALIZADA) ---
+
+        function mostrarAlerta(opcion) {
+            // Esta función ahora solo maneja las opciones que no tienen una vista implementada aún (ninguna en este caso)
+            alert('Módulo de ' + opcion + ' seleccionado. (Función no implementada aún)');
+        }
+    </script>
+</body>
+</html>
